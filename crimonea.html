@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRIMONÉA — Plateforme IA de prévention numérique</title>
+<meta name="claude:search" content="CRIMONÉA est un projet de plateforme d’intelligence artificielle pour la prévention des risques numériques. Le site présente le projet en sept étapes : problème, fonctionnalités, approche multi-agents et RAG, données, fonctionnement, scénario concret, éthique. Parcours interactif avec navigation par étapes, style sobre bleu nuit et turquoise.">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#f4f7fb;--surface:#fff;--soft:#eaf1f8;--text:#0f1b2d;--muted:#51627a;--line:#d6e0ec;--accent:#0f766e;--accent2:#4f46e5;--accent-soft:#d9f3ef;--warn:#b45309;--warn-soft:#fff3e0;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--serif:Georgia,"Times New Roman",serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--surface:#121c30;--soft:#18253d;--text:#e8eef8;--muted:#9fb0c8;--line:#24334f;--accent:#2dd4bf;--accent2:#818cf8;--accent-soft:#0f2e2e;--warn:#fbbf24;--warn-soft:#2b2110;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1220;--surface:#121c30;--soft:#18253d;--text:#e8eef8;--muted:#9fb0c8;--line:#24334f;--accent:#2dd4bf;--accent2:#818cf8;--accent-soft:#0f2e2e;--warn:#fbbf24;--warn-soft:#2b2110;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{width:min(980px,92%);margin:0 auto}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0}
+.logo{font-weight:800;letter-spacing:.08em}.logo span{color:var(--accent)}
+.tbtn{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:.35rem .9rem;cursor:pointer}
+.hero{padding:4rem 0 2.5rem}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;color:var(--accent)}
+h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.05;margin:.4rem 0 1rem;letter-spacing:-.03em}
+h1 em{font-family:var(--serif);font-weight:400;color:var(--accent2)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{font:inherit;font-weight:600;border-radius:999px;padding:.7rem 1.3rem;border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.p{background:var(--accent);color:#fff}.btn.s{background:var(--surface);color:var(--text);border-color:var(--line)}
+:root[data-theme="dark"] .btn.p{color:#04201e}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.6rem}
+.pill{font-size:.8rem;padding:.3rem .8rem;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+nav.steps{position:sticky;top:53px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line);padding:.6rem 0}
+.chips{display:flex;gap:.45rem;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;font:inherit;font-size:.85rem;font-weight:600;padding:.45rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .chip.on{color:#04201e}
+.bar{height:4px;background:var(--line);border-radius:4px;margin-top:.6rem;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.panel{padding:2.2rem 0 1rem;min-height:60vh}
+.kick{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.08em}
+h2{font-size:clamp(1.6rem,4vw,2.3rem);margin:.2rem 0 1.4rem;letter-spacing:-.02em}
+.qa{display:grid;gap:.9rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem;animation:in .35s both}
+.card h3{margin:0 0 .35rem;font-size:.95rem;color:var(--accent2)}
+.card p,.card li{margin:0;color:var(--text)}
+.card ul{margin:0;padding-left:1.1rem;display:grid;gap:.25rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.nav2{display:flex;justify-content:space-between;gap:1rem;margin:1.8rem 0 3rem}
+.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:.9rem}
+.ag{border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:.9rem;text-align:center;cursor:pointer;font:inherit;color:var(--text)}
+.ag b{display:block;font-size:1.5rem}.ag.on{border-color:var(--accent);background:var(--accent-soft)}
+.agtxt{margin-top:.8rem;padding:.8rem 1rem;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 10px 10px 0;color:var(--muted);font-size:.92rem}
+.flow{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 1rem;font-size:.85rem;color:var(--muted)}
+.flow span{background:var(--soft);border:1px solid var(--line);padding:.3rem .7rem;border-radius:999px}
+.tl{list-style:none;margin:0;padding:0 0 0 1.2rem;border-left:2px solid var(--line);display:grid;gap:.8rem}
+.tl button{all:unset;cursor:pointer;display:block;position:relative;width:100%;padding:.7rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.tl button::before{content:"";position:absolute;left:calc(-1.2rem - 7px);top:1.1rem;width:12px;height:12px;border-radius:50%;background:var(--line);border:2px solid var(--bg)}
+.tl button.done{border-color:var(--accent)}.tl button.done::before{background:var(--accent)}
+.tl small{display:block;color:var(--muted);margin-top:.2rem}
+.warn{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:16px;padding:1.1rem 1.3rem;margin-top:.9rem}
+.warn h3{margin:0 0 .4rem;color:var(--warn)}
+.stack{display:flex;gap:.45rem;flex-wrap:wrap}.stack span{font-family:var(--mono);font-size:.8rem;padding:.3rem .7rem;border-radius:8px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2rem;color:var(--muted);font-size:.85rem;text-align:center}
+@media(max-width:640px){.grid2,.agents{grid-template-columns:1fr}.hero{padding-top:2.5rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="logo">CRIMON<span>É</span>A</div><button class="tbtn" id="theme" type="button">◐ Thème</button></div></header>
+
+<section class="hero"><div class="wrap">
+<div class="eyebrow">PLATEFORME IA · PRÉVENTION NUMÉRIQUE</div>
+<h1>Comprendre ses habitudes <em>pour mieux se protéger</em></h1>
+<p class="lead">CRIMONÉA analyse les tendances numériques autorisées, sensibilise aux risques et accompagne chaque utilisateur avec un chatbot intelligent et une extension de navigateur.</p>
+<div class="cta"><a class="btn p" href="#etape1" id="start">Découvrir le projet en 7 étapes</a><a class="btn s" href="#etape7">Éthique &amp; responsabilité</a></div>
+<div class="pills"><span class="pill">Multi-agents + RAG</span><span class="pill">Web · Chatbot · Extension</span><span class="pill">Vie privée d’abord</span></div>
+</div></section>
+
+<nav class="steps"><div class="wrap"><div class="chips" id="chips"></div><div class="bar"><i id="prog"></i></div></div></nav>
+<main class="wrap"><section class="panel" id="panel" aria-live="polite"></section>
+<div class="nav2"><button class="btn s" id="prev" type="button">← Précédent</button><button class="btn p" id="next" type="button">Suivant →</button></div></main>
+<footer><div class="wrap">CRIMONÉA · Projet de prévention par l’IA · Aucune donnée n’est analysée sans consentement.</div></footer>
+
+<script>
+const Q=(h,b)=>`<div class="card"><h3>${h}</h3>${b}</div>`;
+const L=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const P=t=>`<p>${t}</p>`;
+const AG={
+ analyste:['🔎','Agent analyste','Étudie les tendances de navigation autorisées et les réponses aux questionnaires pour produire des statistiques claires.'],
+ conversationnel:['💬','Agent conversationnel','Répond aux questions de l’utilisateur en s’appuyant sur la base documentaire (RAG) pour des informations fiables.'],
+ prevention:['🛡️','Agent prévention','Transforme les analyses en conseils personnalisés et en recommandations de bonnes pratiques.']};
+const SC=[
+ ['Installation','L’utilisateur installe l’extension Chrome ou Edge.'],
+ ['Consentement','Il autorise l’analyse de ses habitudes numériques.'],
+ ['Statistiques','Il consulte ses statistiques sur le tableau de bord.'],
+ ['Conseils','Il reçoit des conseils via le chatbot.'],
+ ['Rapport quotidien','Résultat : un rapport avec ses tendances de navigation et des recommandations personnalisées.']];
+const S=[
+{t:'Du problème à l’idée',h:()=>`<div class="qa">${Q('1. Quel est le problème ?',P('Les utilisateurs manquent d’outils pour comprendre leurs habitudes numériques et reconnaître certains risques.'))}${Q('2. Quelle est la cible ?',P('Les jeunes, les internautes et les personnes souhaitant mieux comprendre leurs comportements numériques.'))}${Q('3. Quelle est la solution ?',P('Une plateforme intelligente qui analyse les tendances numériques et sensibilise aux risques.'))}${Q('4. Quel est le nom ?',P('<b>CRIMONÉA</b> : une plateforme d’intelligence artificielle dédiée à la prévention.'))}</div>`},
+{t:'Fonctionnalités et originalité',h:()=>`<div class="qa">${Q('5. Quelles sont les trois fonctionnalités ?',`<div class="grid2" style="grid-template-columns:repeat(3,1fr)">${['📊|Analyse des habitudes de navigation.','🤖|Chatbot intelligent de sensibilisation.','🧩|Extension Chrome et Edge avec rapports quotidiens.'].map(x=>{const[a,b]=x.split('|');return`<div class="ag" style="cursor:default"><b>${a}</b>${b}</div>`}).join('')}</div>`)}${Q('6. Quelle est l’originalité ?',P('La combinaison d’une plateforme web, d’un chatbot IA et d’une extension dans un seul outil de prévention.'))}</div>`},
+{t:'Approche IA',h:()=>`<div class="qa">${Q('7. Quelle approche IA choisir ?',P('<b>Multi-agents + RAG.</b>'))}${Q('8. Pourquoi ce choix ?',P('Les agents se spécialisent dans l’analyse, l’assistance et la prévention, tandis que le RAG fournit des informations fiables.'))}</div>`},
+{t:'Données, connaissances et outils',h:()=>`<div class="qa">${Q('9. Quelles données utiliser ?',P('Les tendances de navigation autorisées, les réponses aux questionnaires et les questions des utilisateurs.'))}${Q('10. Quelles sont les sources ?',P('L’extension, les formulaires et une base documentaire de prévention.'))}${Q('11. Quel modèle IA utiliser ?',P('GPT ou Gemini.'))}${Q('12. Quels outils utiliser ?',`<div class="stack">${['React','Python','Flask','JavaScript','MySQL','Chart.js'].map(x=>`<span>${x}</span>`).join('')}</div>`)}</div>`},
+{t:'Fonctionnement',h:()=>`<div class="qa">${Q('13. Quelles sont les entrées ?',L(['Les données de navigation autorisées.','Les questionnaires.','Les questions des utilisateurs.']))}${Q('14. Quels sont les rôles des agents ?',`<div class="agents">${Object.entries(AG).map(([k,v],i)=>`<button type="button" class="ag${i?'':' on'}" data-ag="${k}"><b>${v[0]}</b>${v[1]}</button>`).join('')}</div><div class="agtxt" id="agtxt">${AG.analyste[2]}</div>`)}${Q('15. Quel est le résultat final ?',`<div class="flow"><span>Entrées</span>→<span>3 agents</span>→<span>Tableau de bord</span><span>Rapports personnalisés</span><span>Conseils de prévention</span></div>`)}</div>`,after(){document.querySelectorAll('.ag[data-ag]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.ag[data-ag]').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('agtxt').textContent=AG[b.dataset.ag][2]})}},
+{t:'Scénario concret',h:()=>`<div class="qa">${Q('16. Comment fonctionne CRIMONÉA ?','<p style="color:var(--muted);margin-bottom:.8rem">Clique sur chaque étape pour suivre le parcours de l’utilisateur.</p><ol class="tl" id="tl">'+SC.map((s,i)=>`<li><button type="button" data-i="${i}"><b>${i+1}. ${s[0]}</b><small hidden>${s[1]}</small></button></li>`).join('')+'</ol>')}${Q('17. Quel est le résultat obtenu ?',P('Un rapport quotidien présentant ses tendances de navigation et des recommandations personnalisées.'))}</div>`,after(){let n=0;document.querySelectorAll('#tl button').forEach(b=>b.onclick=()=>{b.classList.add('done');b.querySelector('small').hidden=false})}},
+{t:'Contraintes et responsabilité',h:()=>`<div class="qa"><div class="grid2">${Q('18. Contrainte technique ou économique',P('Le coût des traitements IA et de l’analyse continue des données.'))}${Q('19. Solution',P('Limiter les appels à l’IA et optimiser le traitement des données.'))}</div><div class="warn"><h3>20. Enjeu éthique</h3>${P('La protection de la vie privée et le risque de mauvaise interprétation des comportements.')}</div>${Q('21. Mesures à prendre',L(['Obtenir le consentement.','Sécuriser les données.','Ne jamais utiliser l’analyse pour diagnostiquer ou prédire un comportement criminel.']))}</div>`}
+];
+const chips=document.getElementById('chips'),panel=document.getElementById('panel'),prog=document.getElementById('prog');
+let cur=0;
+S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=(i+1)+'. '+s.t;b.onclick=()=>go(i);chips.appendChild(b)});
+function go(i,scroll=true){cur=Math.max(0,Math.min(S.length-1,i));const s=S[cur];
+ panel.innerHTML=`<div class="kick">ÉTAPE ${cur+1} / ${S.length}</div><h2>${s.t}</h2>`+s.h();s.after&&s.after();
+ [...chips.children].forEach((c,k)=>c.classList.toggle('on',k===cur));
+ chips.children[cur].scrollIntoView({inline:'center',block:'nearest'});
+ prog.style.width=((cur+1)/S.length*100)+'%';
+ document.getElementById('prev').disabled=cur===0;document.getElementById('prev').style.opacity=cur===0?.4:1;
+ document.getElementById('next').textContent=cur===S.length-1?'Revenir au début ↺':'Suivant →';
+ if(location.hash!=='#etape'+(cur+1))history.replaceState(null,'','#etape'+(cur+1));
+ if(scroll)document.querySelector('nav.steps').scrollIntoView({behavior:'smooth'})}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur===S.length-1?0:cur+1);
+document.getElementById('start').onclick=e=>{e.preventDefault();go(0)};
+document.querySelector('.cta .s').onclick=e=>{e.preventDefault();go(6)};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1,false);if(e.key==='ArrowLeft')go(cur-1,false)});
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#etape([1-7])$/);if(m&&+m[1]-1!==cur)go(+m[1]-1,false)});
+const m=location.hash.match(/^#etape([1-7])$/);go(m?+m[1]-1:0,false);
+document.getElementById('theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark'};
+</script>
+</body>
+</html>
