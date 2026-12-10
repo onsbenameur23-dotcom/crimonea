@@ -1,3 +1,5 @@
+TO GO LIVE:https://onsbenameur23-dotcom.github.io/crimonea/
+
 # crimonea
 # 🧠 CRIMONÉA
 ### AI-Powered Crime Prevention Platform
